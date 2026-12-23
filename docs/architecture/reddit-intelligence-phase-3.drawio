@@ -1,0 +1,176 @@
+<mxfile host="Electron" agent="Codex">
+  <diagram id="reddit-intelligence-phase-3" name="System Architecture">
+    <mxGraphModel dx="1900" dy="1400" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1900" pageHeight="1400" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="title" value="&lt;b&gt;Reddit Intelligence — Phase 1 Collection + Phase 2 Analysis + Phase 3 Semantic RAG&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=23;fontColor=#1F2937;" vertex="1" parent="1">
+          <mxGeometry x="20" y="15" width="1840" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="clients" value="Clients &amp;amp; API discovery" style="swimlane;html=1;horizontal=1;startSize=30;rounded=1;arcSize=8;fillColor=#F5F5F5;strokeColor=#666666;fontStyle=1;fontSize=15;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="300" y="70" width="1080" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="apiClients" value="&lt;b&gt;API clients&lt;/b&gt;&lt;br&gt;Postman • curl • future UI" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#666666;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="360" y="110" width="400" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="swagger" value="&lt;b&gt;Swagger UI / OpenAPI 3.1&lt;/b&gt;&lt;br&gt;Requests • lifecycle • examples • response schemas" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#666666;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="920" y="110" width="400" height="50" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="external" value="External public-data provider" style="swimlane;html=1;horizontal=1;startSize=34;rounded=1;arcSize=8;fillColor=#FFF2CC;strokeColor=#D6B656;fontStyle=1;fontSize=15;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="20" y="220" width="250" height="610" as="geometry"/>
+        </mxCell>
+        <mxCell id="crawlora" value="&lt;b&gt;Crawlora Reddit API&lt;/b&gt;&lt;br&gt;/search&lt;br&gt;/comments/{postId}" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="50" y="390" width="190" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="reddit" value="&lt;b&gt;Public Reddit data&lt;/b&gt;&lt;br&gt;Posts • comments • metadata" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="50" y="570" width="190" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="coverage" value="Provider coverage and historical completeness are not guaranteed" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=12;fontColor=#7F6000;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="45" y="730" width="200" height="50" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="app" value="Quarkus application — Java 25" style="swimlane;html=1;horizontal=1;startSize=36;rounded=1;arcSize=8;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontStyle=1;fontSize=16;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="300" y="220" width="1080" height="820" as="geometry"/>
+        </mxCell>
+        <mxCell id="rest" value="&lt;b&gt;Quarkus REST API&lt;/b&gt; • validated DTOs • asynchronous lifecycle resources • documented status responses" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6C8EBF;strokeWidth=2;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="340" y="275" width="1000" height="50" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="phase1" value="Phase 1 — Collection" style="swimlane;html=1;horizontal=1;startSize=30;rounded=1;arcSize=8;fillColor=#D5E8D4;strokeColor=#82B366;fontStyle=1;fontSize=14;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="325" y="350" width="320" height="600" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1a" value="&lt;b&gt;Dataset API + service&lt;/b&gt;&lt;br&gt;POST /api/datasets • synchronous lifecycle" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E2F0D9;strokeColor=#82B366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="350" y="395" width="270" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1b" value="&lt;b&gt;RedditImportService&lt;/b&gt;&lt;br&gt;date filter • global dedupe • exact dataset membership" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E2F0D9;strokeColor=#82B366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="350" y="490" width="270" height="65" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1c" value="&lt;b&gt;RedditClient interface&lt;/b&gt;&lt;br&gt;provider-neutral collection contract" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E2F0D9;strokeColor=#82B366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="350" y="590" width="270" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1d" value="&lt;b&gt;Crawlora adapter&lt;/b&gt;&lt;br&gt;13s pacer • cursor pagination&lt;br&gt;429/5xx retry • Retry-After" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E2F0D9;strokeColor=#82B366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="350" y="685" width="270" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1e" value="&lt;b&gt;Import persistence&lt;/b&gt;&lt;br&gt;posts • comments • dataset links" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E2F0D9;strokeColor=#82B366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="350" y="795" width="270" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="phase2" value="Phase 2 — Structured analysis" style="swimlane;html=1;horizontal=1;startSize=30;rounded=1;arcSize=8;fillColor=#E1D5E7;strokeColor=#9673A6;fontStyle=1;fontSize=14;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="670" y="350" width="320" height="600" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2a" value="&lt;b&gt;Analysis API + service&lt;/b&gt;&lt;br&gt;202 Accepted • immutable run history" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0E6F5;strokeColor=#9673A6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="695" y="395" width="270" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2b" value="&lt;b&gt;Bounded virtual-thread executor&lt;/b&gt;&lt;br&gt;default analysis concurrency = 1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0E6F5;strokeColor=#9673A6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="695" y="490" width="270" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2c" value="&lt;b&gt;Map-and-reduce processor&lt;/b&gt;&lt;br&gt;60k chunks • extract • synthesize" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0E6F5;strokeColor=#9673A6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="695" y="585" width="270" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2d" value="&lt;b&gt;AnalysisModel interface&lt;/b&gt;&lt;br&gt;schema-constrained Ollama adapter&lt;br&gt;token diagnostics • compact retry" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0E6F5;strokeColor=#9673A6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="695" y="680" width="270" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2e" value="&lt;b&gt;Result validator&lt;/b&gt;&lt;br&gt;known source ID + verbatim excerpt" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="695" y="795" width="270" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="phase3" value="Phase 3 — Semantic retrieval + RAG" style="swimlane;html=1;horizontal=1;startSize=30;rounded=1;arcSize=8;fillColor=#D9EAD3;strokeColor=#38761D;fontStyle=1;fontSize=14;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1015" y="350" width="340" height="600" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3a" value="&lt;b&gt;Embedding-run API + executor&lt;/b&gt;&lt;br&gt;202 Accepted • restart recovery" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF4E5;strokeColor=#38761D;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="385" width="290" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3b" value="&lt;b&gt;Embedding pipeline&lt;/b&gt;&lt;br&gt;posts + exact comments + validated claims&lt;br&gt;4k chunks • hashes • batch/reuse" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF4E5;strokeColor=#38761D;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="465" width="290" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3c" value="&lt;b&gt;EmbeddingModel interface&lt;/b&gt;&lt;br&gt;OpenAI-compatible /v1/embeddings&lt;br&gt;768-dimension validation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF4E5;strokeColor=#38761D;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="560" width="290" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3d" value="&lt;b&gt;Semantic search&lt;/b&gt;&lt;br&gt;dataset scope • source filters&lt;br&gt;HNSW cosine similarity" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF4E5;strokeColor=#38761D;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="655" width="290" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3e" value="&lt;b&gt;Question-run API + RAG processor&lt;/b&gt;&lt;br&gt;retrieve • expand claims • bounded context" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF4E5;strokeColor=#38761D;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="750" width="290" height="65" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3f" value="&lt;b&gt;RagAnswerModel + validator&lt;/b&gt;&lt;br&gt;structured answer • exact source/excerpt checks&lt;br&gt;unsupported answer becomes insufficient evidence" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="840" width="290" height="75" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="persistence" value="&lt;b&gt;Panache persistence services&lt;/b&gt; • transactional lifecycle changes • entities never exposed directly" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6C8EBF;strokeWidth=2;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="600" y="975" width="480" height="45" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="modelHost" value="Local model host — 96 GB Apple M2 Max • LAN" style="swimlane;html=1;horizontal=1;startSize=34;rounded=1;arcSize=8;fillColor=#F8CECC;strokeColor=#B85450;fontStyle=1;fontSize=15;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1420" y="220" width="450" height="680" as="geometry"/>
+        </mxCell>
+        <mxCell id="ollama" value="&lt;b&gt;Ollama server&lt;/b&gt;&lt;br&gt;0.0.0.0:11434&lt;br&gt;/v1/chat/completions • /v1/embeddings" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4CCCC;strokeColor=#B85450;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1460" y="350" width="370" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="gpt" value="&lt;b&gt;gpt-oss:20b&lt;/b&gt;&lt;br&gt;Phase 2 extraction/synthesis&lt;br&gt;Phase 3 grounded answers" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE8E6;strokeColor=#B85450;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1460" y="500" width="370" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="nomic" value="&lt;b&gt;nomic-embed-text:latest&lt;/b&gt;&lt;br&gt;768-dimensional normalized embeddings&lt;br&gt;query + source batches" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE8E6;strokeColor=#B85450;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1460" y="645" width="370" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="localNote" value="Raw Reddit text and generated vectors remain on the local network" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=12;fontColor=#7F0000;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1470" y="800" width="350" height="50" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="database" value="PostgreSQL 16 + pgvector 0.8.2 — Docker volume • Flyway-managed schema" style="swimlane;html=1;horizontal=1;startSize=34;rounded=1;arcSize=8;fillColor=#FFF2CC;strokeColor=#D6B656;fontStyle=1;fontSize=15;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="300" y="1090" width="1080" height="240" as="geometry"/>
+        </mxCell>
+        <mxCell id="dbCollection" value="&lt;b&gt;Collection&lt;/b&gt;&lt;br&gt;dataset • posts • comments&lt;br&gt;dataset_post • dataset_comment" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="325" y="1165" width="235" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="dbAnalysis" value="&lt;b&gt;Analysis&lt;/b&gt;&lt;br&gt;run • topic • claim&lt;br&gt;evidence • report" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0E6F5;strokeColor=#9673A6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="585" y="1165" width="235" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="dbRetrieval" value="&lt;b&gt;Retrieval + RAG&lt;/b&gt;&lt;br&gt;embedding_run • content_embedding&lt;br&gt;question_run • question_citation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF4E5;strokeColor=#38761D;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="845" y="1165" width="250" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="pgvector" value="&lt;b&gt;pgvector&lt;/b&gt;&lt;br&gt;vector(768) • HNSW cosine&lt;br&gt;FKs • checks • transactions" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#FFE599;strokeColor=#D79B00;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="1155" width="235" height="105" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="eClient" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="apiClients" target="rest"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="eSwagger" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;strokeColor=#666666;endArrow=open;endFill=0;" edge="1" parent="1" source="swagger" target="rest"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="eReddit" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#D79B00;strokeWidth=2;startArrow=block;startFill=1;endArrow=block;endFill=1;" edge="1" parent="1" source="crawlora" target="reddit"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="eCrawlora" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#D79B00;strokeWidth=2;startArrow=block;startFill=1;endArrow=block;endFill=1;" edge="1" parent="1" source="crawlora" target="p1d"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <mxCell id="eRest1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#82B366;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="rest" target="p1a"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="eRest2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#9673A6;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="rest" target="p2a"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="eRest3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#38761D;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="rest" target="p3a"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <mxCell id="e1a" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#82B366;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="p1a" target="p1b"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e1b" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#82B366;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="p1b" target="p1c"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e1c" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#82B366;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="p1c" target="p1d"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e1d" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#82B366;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="p1d" target="p1e"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <mxCell id="e2a" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#9673A6;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="p2a" target="p2b"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2b" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#9673A6;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="p2b" target="p2c"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2c" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#9673A6;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="p2c" target="p2d"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2d" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#B85450;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="p2d" target="p2e"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <mxCell id="e3a" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#38761D;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="p3a" target="p3b"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3b" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#38761D;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="p3b" target="p3c"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3c" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#38761D;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="p3c" target="p3d"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3d" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#38761D;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="p3d" target="p3e"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3e" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#B85450;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="p3e" target="p3f"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <mxCell id="eAnalysisModel" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#B85450;strokeWidth=2;startArrow=block;startFill=1;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="p2d" target="gpt"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="eEmbeddingModel" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#B85450;strokeWidth=2;startArrow=block;startFill=1;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="p3c" target="nomic"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="eRagModel" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#B85450;strokeWidth=2;startArrow=block;startFill=1;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="p3f" target="gpt"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="eOllamaGpt" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#B85450;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="ollama" target="gpt"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="eOllamaNomic" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#B85450;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="ollama" target="nomic"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <mxCell id="ePersist1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#82B366;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="p1e" target="persistence"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="ePersist2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#9673A6;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="p2e" target="persistence"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="ePersist3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#38761D;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="p3f" target="persistence"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="eDatabase" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6C8EBF;strokeWidth=2;startArrow=block;startFill=1;endArrow=block;endFill=1;" edge="1" parent="1" source="persistence" target="pgvector"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

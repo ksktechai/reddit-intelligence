@@ -10,12 +10,7 @@ import org.eclipse.microprofile.rest.client.inject.RestClient;
 import org.jboss.logging.Logger;
 
 import java.time.Instant;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 
 @ApplicationScoped
 public class CrawloraRedditClient implements RedditClient {
@@ -27,6 +22,10 @@ public class CrawloraRedditClient implements RedditClient {
     private final CrawloraResponseParser parser;
     private final CrawloraConfig config;
     private final CrawloraRequestPacer pacer;
+
+    private static final Set<String> EXHAUSTED_MARKERS = Set.of(
+            "reddit rss parser found no entries",
+            "reddit search results not found");
 
     @Inject
     public CrawloraRedditClient(
@@ -80,6 +79,11 @@ public class CrawloraRedditClient implements RedditClient {
                 }
             }
             after = page.after();
+            if (page.posts().size() < limit) {
+                LOG.infof("Stopping Crawlora pagination: short page subreddit=%s requested=%d received=%d",
+                        subreddit, limit, page.posts().size());
+                break;
+            }
             if (seenPostIds.size() == previousSeenCount) {
                 LOG.warnf("Stopping Crawlora pagination after a page added no new posts subreddit=%s",
                         subreddit);
@@ -136,7 +140,7 @@ public class CrawloraRedditClient implements RedditClient {
                 boolean retryable = status == 429 || status >= 500;
                 LOG.warnf("Crawlora HTTP failure operation=\"%s\" status=%d attempt=%d retryable=%s",
                         operation, status, attempt + 1, retryable);
-                if (status == 503 && isExhaustedSearchResponse(response)) {
+                if ((status == 503 || status == 404) && isExhaustedSearchResponse(response)) {
                     throw new CrawloraSearchExhaustedException();
                 }
                 if (!retryable || attempt == maxRetries) {
@@ -164,9 +168,8 @@ public class CrawloraRedditClient implements RedditClient {
         if (body == null) {
             return false;
         }
-        String providerDetail = body.path("data").asText("");
-        return providerDetail.toLowerCase(java.util.Locale.ROOT)
-                .contains("reddit rss parser found no entries");
+        String detail = body.path("data").asText("").toLowerCase(Locale.ROOT);
+        return EXHAUSTED_MARKERS.stream().anyMatch(detail::contains);
     }
 
     private long retryDelay(Response response, int status, int attempt) {

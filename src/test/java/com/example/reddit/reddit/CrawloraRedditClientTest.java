@@ -47,7 +47,11 @@ class CrawloraRedditClientTest {
                 {
                   "code": 200,
                   "data": {
-                    "posts": [{"id":"first","subreddit":"java","title":"First"}],
+                    "posts": [
+                      {"id":"first","subreddit":"java","title":"First","created":"2024-01-01T00:00:00Z"},
+                      {"id":"old1","subreddit":"java","title":"Old 1","created":"2022-01-01T00:00:00Z"},
+                      {"id":"old2","subreddit":"java","title":"Old 2","created":"2022-01-02T00:00:00Z"}
+                    ],
                     "pagination": {"after":"t3_first"}
                   }
                 }
@@ -57,8 +61,8 @@ class CrawloraRedditClientTest {
                   "code": 200,
                   "data": {
                     "posts": [
-                      {"id":"second","subreddit":"java","title":"Second"},
-                      {"id":"third","subreddit":"java","title":"Third"}
+                      {"id":"second","subreddit":"java","title":"Second","created":"2024-01-02T00:00:00Z"},
+                      {"id":"third","subreddit":"java","title":"Third","created":"2024-01-03T00:00:00Z"}
                     ],
                     "pagination": {"after":"t3_third"}
                   }
@@ -71,8 +75,9 @@ class CrawloraRedditClientTest {
         when(api.search("quarkus", "java", "relevance", "all", 2, "t3_first", "test-key"))
                 .thenReturn(secondResponse);
 
+        // A full first page (3 of 3) keeps pagination going; the two pre-cutoff posts are dropped.
         List<RedditPostData> posts = client.searchPosts(
-                "java", "quarkus", "relevance", "all", null, 3);
+                "java", "quarkus", "relevance", "all", Instant.parse("2023-01-01T00:00:00Z"), 3);
 
         assertEquals(List.of("first", "second", "third"),
                 posts.stream().map(RedditPostData::redditId).toList());
@@ -132,7 +137,9 @@ class CrawloraRedditClientTest {
                   "data": {
                     "posts": [
                       {"id":"post1","subreddit":"java","title":"Post",
-                       "created":"2024-01-01T00:00:00Z"}
+                       "created":"2024-01-01T00:00:00Z"},
+                      {"id":"old","subreddit":"java","title":"Old",
+                       "created":"2022-01-01T00:00:00Z"}
                     ],
                     "pagination": {"after":"t3_post1"}
                   }

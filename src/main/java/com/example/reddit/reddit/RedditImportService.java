@@ -48,7 +48,7 @@ public class RedditImportService {
             if (request.includeComments()) {
                 try {
                     RedditCommentThread thread = redditClient.fetchComments(post.redditId());
-                    commentsImported += persistence.upsertComments(postId, thread, collectedAt);
+                    commentsImported += persistence.upsertComments(datasetId, postId, thread, collectedAt);
                     LOG.infof("Reddit comments fetched datasetId=%d postId=%s commentsFetched=%d complete=%s moreObjects=%d",
                             datasetId, post.redditId(), thread.totalComments(),
                             thread.complete(), thread.moreObjects());

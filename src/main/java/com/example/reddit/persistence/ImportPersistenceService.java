@@ -34,14 +34,22 @@ public class ImportPersistenceService {
     }
 
     @Transactional
-    public int upsertComments(long postId, RedditCommentThread thread, Instant collectedAt) {
+    public int upsertComments(
+            long datasetId,
+            long postId,
+            RedditCommentThread thread,
+            Instant collectedAt) {
+        DatasetEntity dataset = DatasetEntity.findById(datasetId);
+        if (dataset == null) {
+            throw new IllegalArgumentException("Dataset not found: " + datasetId);
+        }
         RedditPostEntity post = RedditPostEntity.findById(postId);
         if (post == null) {
             throw new IllegalArgumentException("Post not found: " + postId);
         }
 
         for (RedditCommentData comment : thread.comments()) {
-            upsertComment(post, null, comment, collectedAt);
+            upsertComment(dataset, post, null, comment, collectedAt);
         }
         post.commentsDownloaded = true;
         post.commentsComplete = thread.complete()
@@ -51,6 +59,7 @@ public class ImportPersistenceService {
     }
 
     private void upsertComment(
+            DatasetEntity dataset,
             RedditPostEntity post,
             RedditCommentEntity parent,
             RedditCommentData comment,
@@ -75,9 +84,10 @@ public class ImportPersistenceService {
         if (!entity.isPersistent()) {
             entity.persistAndFlush();
         }
+        dataset.comments.add(entity);
 
         for (RedditCommentData reply : comment.replies()) {
-            upsertComment(post, entity, reply, collectedAt);
+            upsertComment(dataset, post, entity, reply, collectedAt);
         }
     }
 

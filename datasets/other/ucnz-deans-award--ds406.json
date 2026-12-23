@@ -1,0 +1,157 @@
+{
+  "dataset": {
+    "commentsImported": 10,
+    "completedAt": "2026-09-27T03:03:03.597722Z",
+    "createdAt": "2026-09-27T03:02:48.420704Z",
+    "datasetId": 406,
+    "errorMessage": null,
+    "fromDate": "2025-01-01",
+    "includeComments": true,
+    "maxPosts": 30,
+    "postsImported": 1,
+    "query": "Deans Award",
+    "sort": "relevance",
+    "status": "COMPLETED",
+    "subreddit": "UCNZ",
+    "timeRange": "all"
+  },
+  "posts": [
+    {
+      "body": "I got accepted into UCNZ for engineering and got the deans award ~5kNZD so my tuition fees alone will be around 44kNZD. With accommodations tickets and what more it will be around 60kNZD for the first year. My main issue is my parents would rather make me study engineering where I live (UAE) but the job market for engineering graduates from uae is rly bad. They informed me I can only go abroad if my tuition fees + living is lesser than the tuition fees in uae by a significant amount. Cuz money isn’t on my family’s side rn. UAE engineering is aprox 42kNZD. I’m in search if they have a better scholarship but till now I have found nothing. I would love to study in NZ and was happy abt the acceptance but realistically I’m gonna have to decline. Do yall have any suggestions? submitted by /u/No-Leader-2281 [link] [comments]",
+      "collectedAt": "2026-09-27T03:02:51.173591Z",
+      "commentCountReported": 0,
+      "commentsComplete": true,
+      "commentsDownloaded": true,
+      "createdAt": "2025-12-26T08:55:38Z",
+      "externalUrl": "https://www.reddit.com/r/UCNZ/comments/1pvzu7u/accepted_into_the_uni_as_an_int_student_but/",
+      "id": 418,
+      "permalink": "https://www.reddit.com/r/UCNZ/comments/1pvzu7u/accepted_into_the_uni_as_an_int_student_but/",
+      "redditId": "1pvzu7u",
+      "score": 0,
+      "subreddit": "UCNZ",
+      "title": "Accepted into the uni as an int student but unsure if i should go through"
+    }
+  ],
+  "comments": [
+    {
+      "body": "I'd probably decline too. $160,000 is a lot of money to get a $4,000 per month engineering salary. Job market isn't great here either, lots of saturation and a pretty small economy. Does the UAE just not have graduate engineers? Only foreigners with experience?",
+      "collectedAt": "2026-09-27T03:02:51.173591Z",
+      "createdAt": "2025-12-26T10:40:21Z",
+      "deleted": true,
+      "depth": 0,
+      "id": 17695,
+      "parentCommentId": null,
+      "postId": 418,
+      "redditId": "nw087nl",
+      "score": 0
+    },
+    {
+      "body": "Issue is the market here favors “white” people who have a foreign passport or people who studied abroad or people who have 10+ experience. Unless I get into this one uni in uae (waiting for an offer or rejection) with great employment opportunities it would be a waste of a degree if I get it from uae.",
+      "collectedAt": "2026-09-27T03:02:51.173591Z",
+      "createdAt": "2025-12-26T10:46:04Z",
+      "deleted": false,
+      "depth": 0,
+      "id": 17696,
+      "parentCommentId": null,
+      "postId": 418,
+      "redditId": "nw08s2l",
+      "score": 0
+    },
+    {
+      "body": "Your calculations are too conservative. 16K for international plane tickets, accomodation and living in New Zeland for a year is not realistic. It may be best if you check how much is the rent for a room or for a student accomodation in NZ first.",
+      "collectedAt": "2026-09-27T03:02:51.173591Z",
+      "createdAt": "2025-12-27T22:50:53Z",
+      "deleted": true,
+      "depth": 0,
+      "id": 17697,
+      "parentCommentId": null,
+      "postId": 418,
+      "redditId": "nw9nl44",
+      "score": 0
+    },
+    {
+      "body": "It would allow for upper bound flight costs of $4K return + $295 per week rental. I suppose if they decide to work part-time it could supplement the living costs.",
+      "collectedAt": "2026-09-27T03:02:51.173591Z",
+      "createdAt": "2025-12-28T08:43:57Z",
+      "deleted": false,
+      "depth": 0,
+      "id": 17698,
+      "parentCommentId": null,
+      "postId": 418,
+      "redditId": "nwc357i",
+      "score": 0
+    },
+    {
+      "body": "52 times 295 is 15340. He won't get a rental for that price for less than a year contract, I think. Although I don't know much about the Chch market. I don't know any international student that pays less than 30-40K per year for their stay in NZ, for food, other daily expenses, accomodation plus a return ticket. Buying a car is around 10 extra. But the uni dorms/central rooms are expensive in Auckland, so there is that.",
+      "collectedAt": "2026-09-27T03:02:51.173591Z",
+      "createdAt": "2025-12-29T03:16:51Z",
+      "deleted": true,
+      "depth": 0,
+      "id": 17699,
+      "parentCommentId": null,
+      "postId": 418,
+      "redditId": "nwhczlv",
+      "score": 0
+    },
+    {
+      "body": "I was assuming ~40 weeks here in NZ, with flights back to the UAE for the end-of-year break. But money aside, UAE unis are mid not gonna lie. A UC degree actually stands out, could level up your future big time. UAE civil engineering path kinda locks you into UAE or India jobs. No one’s picking a UAE grad over a UK/US/Canada one overseas. UAE jobs want experienced engineers not fresh grads they gotta train. UC tho gives you solid knowledge, good network connection, and a degree that actually means something. Might not get dream job right away but with UC you can still score a civil job in NZ. Work 2 yrs, maybe get residency, even citizenship With UAE you’ll always be a guest no matter what, UC could open doors UAE won’t even let you peek through. Just my two cents as a civil/structural engineer.",
+      "collectedAt": "2026-09-27T03:02:51.173591Z",
+      "createdAt": "2025-12-29T21:35:15Z",
+      "deleted": false,
+      "depth": 0,
+      "id": 17702,
+      "parentCommentId": null,
+      "postId": 418,
+      "redditId": "nwm8uke",
+      "score": 0
+    },
+    {
+      "body": "I was thinking of uni accommodation that said 11k per annum including ac and food, is that not true?",
+      "collectedAt": "2026-09-27T03:02:51.173591Z",
+      "createdAt": "2025-12-29T21:38:06Z",
+      "deleted": false,
+      "depth": 0,
+      "id": 17700,
+      "parentCommentId": null,
+      "postId": 418,
+      "redditId": "nwm9fro",
+      "score": 0
+    },
+    {
+      "body": "That’s what my older friends are suggesting cuz the job market here is hell for fresh grads",
+      "collectedAt": "2026-09-27T03:02:51.173591Z",
+      "createdAt": "2025-12-29T21:38:52Z",
+      "deleted": false,
+      "depth": 0,
+      "id": 17703,
+      "parentCommentId": null,
+      "postId": 418,
+      "redditId": "nwm9lc8",
+      "score": 0
+    },
+    {
+      "body": "Thank you for your support I’ll take it into consideration",
+      "collectedAt": "2026-09-27T03:02:51.173591Z",
+      "createdAt": "2025-12-29T21:39:10Z",
+      "deleted": false,
+      "depth": 0,
+      "id": 17704,
+      "parentCommentId": null,
+      "postId": 418,
+      "redditId": "nwm9nl5",
+      "score": 0
+    },
+    {
+      "body": "If the official university info is this https://www.canterbury.ac.nz/content/dam/uoc-main-site/documents/pdfs/First%20Year%20Hall%20Comparison%20Chart%202026.pdf You are right, they have one residence that's 11K accomodation, total around 12500 with fees. That's incredible for New Zealand. It says that meals are extra.",
+      "collectedAt": "2026-09-27T03:02:51.173591Z",
+      "createdAt": "2026-01-01T06:06:03Z",
+      "deleted": true,
+      "depth": 0,
+      "id": 17701,
+      "parentCommentId": null,
+      "postId": 418,
+      "redditId": "nx1io3o",
+      "score": 0
+    }
+  ]
+}

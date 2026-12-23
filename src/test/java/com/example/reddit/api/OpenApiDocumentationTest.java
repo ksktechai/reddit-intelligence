@@ -49,13 +49,28 @@ class OpenApiDocumentationTest {
                 "getComment",
                 "startDatasetAnalysis",
                 "listDatasetAnalyses",
-                "getAnalysis"), operationIds);
+                "getAnalysis",
+                "startDatasetEmbeddingRun",
+                "listDatasetEmbeddingRuns",
+                "getEmbeddingRun",
+                "searchDatasetSemantically",
+                "askDatasetQuestion",
+                "listDatasetQuestions",
+                "getQuestion"), operationIds);
         assertEquals(
                 "#/components/schemas/Dataset",
                 openApi.at("/paths/~1api~1datasets/post/responses/201/content/application~1json/schema/$ref").asText());
         assertEquals(
                 "#/components/schemas/AnalysisRunSummary",
                 openApi.at("/paths/~1api~1datasets~1{datasetId}~1analyses/post/responses/202/content/application~1json/schema/$ref")
+                        .asText());
+        assertEquals(
+                "#/components/schemas/EmbeddingRun",
+                openApi.at("/paths/~1api~1datasets~1{datasetId}~1embedding-runs/post/responses/202/content/application~1json/schema/$ref")
+                        .asText());
+        assertEquals(
+                "#/components/schemas/Question",
+                openApi.at("/paths/~1api~1datasets~1{datasetId}~1questions/post/responses/202/content/application~1json/schema/$ref")
                         .asText());
     }
 }

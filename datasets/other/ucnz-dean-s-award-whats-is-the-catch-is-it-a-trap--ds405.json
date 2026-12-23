@@ -1,0 +1,20 @@
+{
+  "dataset": {
+    "commentsImported": 0,
+    "completedAt": "2026-09-27T02:47:27.659731Z",
+    "createdAt": "2026-09-27T02:47:25.252696Z",
+    "datasetId": 405,
+    "errorMessage": null,
+    "fromDate": "2025-01-01",
+    "includeComments": true,
+    "maxPosts": 30,
+    "postsImported": 0,
+    "query": "Dean's Award whats is the catch? is it a trap?",
+    "sort": "relevance",
+    "status": "COMPLETED",
+    "subreddit": "UCNZ",
+    "timeRange": "all"
+  },
+  "posts": [],
+  "comments": []
+}

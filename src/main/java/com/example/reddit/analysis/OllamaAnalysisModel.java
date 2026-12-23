@@ -25,6 +25,7 @@ public class OllamaAnalysisModel implements AnalysisModel {
     private final AnalysisConfig config;
     private final AnalysisSchemas schemas;
     private final AnalysisPromptFactory prompts;
+    private final LocalModelRequestGate requestGate;
 
     @Inject
     public OllamaAnalysisModel(
@@ -32,12 +33,14 @@ public class OllamaAnalysisModel implements AnalysisModel {
             ObjectMapper objectMapper,
             AnalysisConfig config,
             AnalysisSchemas schemas,
-            AnalysisPromptFactory prompts) {
+            AnalysisPromptFactory prompts,
+            LocalModelRequestGate requestGate) {
         this.api = api;
         this.objectMapper = objectMapper;
         this.config = config;
         this.schemas = schemas;
         this.prompts = prompts;
+        this.requestGate = requestGate;
     }
 
     @Override
@@ -101,7 +104,8 @@ public class OllamaAnalysisModel implements AnalysisModel {
                         operation, safeJson(request));
             }
 
-            try (Response response = api.chat(request, "Bearer " + config.apiKey())) {
+            try (LocalModelRequestGate.Permit ignored = requestGate.acquire();
+                    Response response = api.chat(request, "Bearer " + config.apiKey())) {
                 int status = response.getStatus();
                 String rawBody = response.readEntity(String.class);
                 long durationMs = (System.nanoTime() - started) / 1_000_000L;

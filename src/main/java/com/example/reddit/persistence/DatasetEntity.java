@@ -65,4 +65,10 @@ public class DatasetEntity extends PanacheEntity {
             joinColumns = @JoinColumn(name = "dataset_id"),
             inverseJoinColumns = @JoinColumn(name = "post_id"))
     public Set<RedditPostEntity> posts = new LinkedHashSet<>();
+
+    @ManyToMany(fetch = FetchType.LAZY)
+    @JoinTable(name = "dataset_comment",
+            joinColumns = @JoinColumn(name = "dataset_id"),
+            inverseJoinColumns = @JoinColumn(name = "comment_id"))
+    public Set<RedditCommentEntity> comments = new LinkedHashSet<>();
 }

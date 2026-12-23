@@ -1,6 +1,7 @@
 package com.example.reddit.analysis;
 
 import com.example.reddit.config.AnalysisConfig;
+import com.example.reddit.config.LocalModelConfig;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.ws.rs.core.Response;
@@ -35,13 +36,16 @@ class OllamaAnalysisModelTest {
         when(config.retryDelay()).thenReturn(0L);
         when(config.maxOutputTokens()).thenReturn(2_000);
         when(config.temperature()).thenReturn(0.0);
+        LocalModelConfig localModelConfig = mock(LocalModelConfig.class);
+        when(localModelConfig.maxConcurrentRequests()).thenReturn(1);
         AnalysisSchemas schemas = new AnalysisSchemas(objectMapper);
         model = new OllamaAnalysisModel(
                 api,
                 objectMapper,
                 config,
                 schemas,
-                new AnalysisPromptFactory(objectMapper));
+                new AnalysisPromptFactory(objectMapper),
+                new LocalModelRequestGate(localModelConfig));
     }
 
     @Test

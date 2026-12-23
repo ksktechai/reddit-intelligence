@@ -109,10 +109,14 @@ public class AnalysisPersistenceService {
                     post.createdAt,
                     postText(post)));
 
-            List<RedditCommentEntity> comments = RedditCommentEntity
-                    .<RedditCommentEntity>find(
-                            "post.id = ?1 order by createdAt asc, depth asc, id asc", post.id)
-                    .list();
+            List<RedditCommentEntity> comments = dataset.comments.stream()
+                    .filter(comment -> comment.post.id.equals(post.id))
+                    .sorted(Comparator.comparing(
+                            (RedditCommentEntity comment) -> comment.createdAt,
+                            Comparator.nullsLast(Comparator.naturalOrder()))
+                            .thenComparingInt(comment -> comment.depth)
+                            .thenComparing(comment -> comment.id))
+                    .toList();
             for (RedditCommentEntity comment : comments) {
                 if (comment.deleted || comment.body == null || comment.body.isBlank()) {
                     continue;
