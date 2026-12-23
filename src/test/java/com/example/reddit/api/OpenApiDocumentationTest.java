@@ -56,7 +56,9 @@ class OpenApiDocumentationTest {
                 "searchDatasetSemantically",
                 "askDatasetQuestion",
                 "listDatasetQuestions",
-                "getQuestion"), operationIds);
+                "getQuestion",
+                "fetchRedditThread",
+                "getRedditThread"), operationIds);
         assertEquals(
                 "#/components/schemas/Dataset",
                 openApi.at("/paths/~1api~1datasets/post/responses/201/content/application~1json/schema/$ref").asText());

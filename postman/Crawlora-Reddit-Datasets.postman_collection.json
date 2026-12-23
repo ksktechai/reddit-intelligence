@@ -310,12 +310,110 @@
           }
         }
       ]
+    },
+    {
+      "name": "Reddit Threads (live, nothing stored)",
+      "description": "Fetch one Reddit post and its comment tree from Crawlora and return it as JSON, for pasting into Claude for analysis. Nothing is stored. Full mode makes ~6 rate-limited Crawlora calls (about 75 s): set Postman's request timeout above that (Settings > General > Request timeout, 0 = none). Crawlora returns only the comments Reddit's page loads first, so check coverage.commentsReturned against coverage.commentCountReported.",
+      "item": [
+        {
+          "name": "Fetch thread by URL",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/reddit/threads",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reddit",
+                "threads"
+              ]
+            },
+            "description": "Accepts a post URL, a redd.it link or a share link (/r/{sub}/s/{token}). Share links return 422 when Reddit won't resolve them.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"url\": \"{{redditPostUrl}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Fetch thread by post ID",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/reddit/threads",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reddit",
+                "threads"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"postId\": \"{{redditPostId}}\",\n  \"mode\": \"full\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Fetch thread by post ID (GET, quick)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reddit/threads/{{redditPostId}}?mode=quick",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reddit",
+                "threads",
+                "{{redditPostId}}"
+              ],
+              "query": [
+                {
+                  "key": "mode",
+                  "value": "quick"
+                }
+              ]
+            },
+            "description": "One Crawlora call, about 25 comments."
+          }
+        }
+      ]
     }
   ],
   "variable": [
     {
       "key": "baseUrl",
-      "value": "http://localhost:8080",
+      "value": "http://localhost:9080",
       "type": "string"
     },
     {
@@ -326,6 +424,16 @@
     {
       "key": "analysisId",
       "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "redditPostId",
+      "value": "1yn5uqs",
+      "type": "string"
+    },
+    {
+      "key": "redditPostUrl",
+      "value": "https://www.reddit.com/r/Daytrading/comments/1yn5uqs/completed_100_days_of_trading_the_iwm_opening/",
       "type": "string"
     }
   ]

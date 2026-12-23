@@ -1,0 +1,48 @@
+{
+  "code": 200,
+  "msg": "OK",
+  "data": {
+    "post": {
+      "id": "post1",
+      "subreddit": "Daytrading",
+      "title": "100 days of ORB",
+      "url": "https://www.reddit.com/r/Daytrading/comments/post1/orb/",
+      "permalink": "https://www.reddit.com/r/Daytrading/comments/post1/orb/",
+      "author": { "name": "op_trader", "profile_url": "https://www.reddit.com/user/op_trader/" },
+      "score": "212",
+      "upvote_ratio": "0.99",
+      "comment_count": "5",
+      "created_utc": "1797522534",
+      "created": "2026-12-17T15:48:54Z",
+      "selftext": "Here are the numbers",
+      "flair": "Strategy"
+    },
+    "comments": [
+      {
+        "id": "c1",
+        "parent_id": "t3_post1",
+        "author": { "name": "reader" },
+        "body": "Why IWM?",
+        "score": "15",
+        "created": "2026-12-17T16:43:10Z"
+      },
+      {
+        "id": "c2",
+        "parent_id": "t1_c1",
+        "author": { "name": "op_trader" },
+        "body": "Cheaper options.",
+        "score": "2",
+        "created": "2026-12-17T17:31:24Z",
+        "depth": "1"
+      },
+      {
+        "id": "c3",
+        "parent_id": "t3_post1",
+        "author": "[deleted]",
+        "body": "[deleted]",
+        "score": "0"
+      },
+      { "body": "no id" }
+    ]
+  }
+}

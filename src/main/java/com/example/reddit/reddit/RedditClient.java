@@ -14,4 +14,7 @@ public interface RedditClient {
             int maxPosts);
 
     RedditCommentThread fetchComments(String postRedditId);
+
+    /** Fetches a post and the comments Reddit's page shows for one sort order. */
+    RedditThreadPage fetchThreadPage(String postRedditId, String sort);
 }

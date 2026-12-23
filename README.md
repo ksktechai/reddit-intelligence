@@ -92,7 +92,7 @@ export LLM_MODEL="gpt-oss:20b"
 
 If a key has appeared in a pasted request, terminal capture, or source file, rotate it in the Crawlora console before using it here. The application can start without a key, but dataset creation fails with a clear configuration error until `CRAWLORA_API_KEY` is set.
 
-The API listens on `http://localhost:8080`. Swagger UI is available in development mode at `http://localhost:8080/q/swagger-ui`.
+The API listens on `http://localhost:9080`. Swagger UI is available in development mode at `http://localhost:9080/q/swagger-ui`.
 
 For a packaged build:
 
@@ -175,7 +175,7 @@ Start PostgreSQL first, then select **Quarkus Dev** from the run configuration m
 With PostgreSQL healthy and Quarkus running, execute:
 
 ```bash
-curl --fail-with-body -X POST http://localhost:8080/api/datasets \
+curl --fail-with-body -X POST http://localhost:9080/api/datasets \
   -H 'Content-Type: application/json' \
   -d '{
     "subreddit": "universityofauckland",
@@ -216,12 +216,12 @@ Crawlora supports only relative `time` values rather than an exact start date, s
 ## Inspect collected data
 
 ```bash
-curl http://localhost:8080/api/datasets
-curl http://localhost:8080/api/datasets/1
-curl http://localhost:8080/api/datasets/1/posts
-curl http://localhost:8080/api/posts/1
-curl http://localhost:8080/api/posts/1/comments
-curl http://localhost:8080/api/comments/1
+curl http://localhost:9080/api/datasets
+curl http://localhost:9080/api/datasets/1
+curl http://localhost:9080/api/datasets/1/posts
+curl http://localhost:9080/api/posts/1
+curl http://localhost:9080/api/posts/1/comments
+curl http://localhost:9080/api/comments/1
 ```
 
 `postId` and `commentId` in API paths are local database IDs; every response also includes the original Reddit ID. Post comments are returned as a flat list with `parentCommentId` and `depth`, which preserves and exposes the hierarchy without duplicating nested JSON.
@@ -231,7 +231,7 @@ curl http://localhost:8080/api/comments/1
 Analysis is asynchronous. Start a run for a completed, non-empty dataset:
 
 ```bash
-curl --fail-with-body -X POST http://localhost:8080/api/datasets/1/analyses \
+curl --fail-with-body -X POST http://localhost:9080/api/datasets/1/analyses \
   -H 'Content-Type: application/json' \
   -d '{"model":"gpt-oss:20b"}'
 ```
@@ -239,8 +239,8 @@ curl --fail-with-body -X POST http://localhost:8080/api/datasets/1/analyses \
 The API returns `202 Accepted`, a `Location` header, and a run whose initial status is normally `PENDING` or `RUNNING`. Poll the returned analysis ID:
 
 ```bash
-curl http://localhost:8080/api/analyses/1
-curl http://localhost:8080/api/datasets/1/analyses
+curl http://localhost:9080/api/analyses/1
+curl http://localhost:9080/api/datasets/1/analyses
 ```
 
 A completed response contains a decision report and topics with nested claims and evidence. Each evidence item identifies a local `POST` or `COMMENT` source, the original Reddit ID, permalink, stance, verbatim excerpt, and rationale. Claims with unknown source IDs or excerpts that do not occur in stored Reddit text are discarded. The report always states that Reddit participants are self-selected, claims are unverified, and provider/comment coverage may be incomplete.
@@ -253,12 +253,12 @@ Indexing is asynchronous. It embeds all posts and exact dataset-member comments,
 
 ```bash
 curl --fail-with-body -X POST \
-  http://localhost:8080/api/datasets/1/embedding-runs \
+  http://localhost:9080/api/datasets/1/embedding-runs \
   -H 'Content-Type: application/json' \
   -d '{"analysisId":1,"model":"nomic-embed-text:latest"}'
 
-curl http://localhost:8080/api/embedding-runs/1
-curl http://localhost:8080/api/datasets/1/embedding-runs
+curl http://localhost:9080/api/embedding-runs/1
+curl http://localhost:9080/api/datasets/1/embedding-runs
 ```
 
 The start endpoint returns `202 Accepted` with a pollable `Location`. Re-indexing is safe: deterministic chunk hashes reuse unchanged vectors and replace stale chunks for the same source and model. Only one embedding run can be active per dataset.
@@ -267,7 +267,7 @@ The start endpoint returns `202 Accepted` with a pollable `Location`. Re-indexin
 
 ```bash
 curl --fail-with-body -X POST \
-  http://localhost:8080/api/datasets/1/semantic-search \
+  http://localhost:9080/api/datasets/1/semantic-search \
   -H 'Content-Type: application/json' \
   -d '{
     "query":"What barriers do international graduates report when looking for work?",
@@ -283,7 +283,7 @@ Search uses the latest completed embedding run unless `embeddingRunId` is suppli
 
 ```bash
 curl --fail-with-body -X POST \
-  http://localhost:8080/api/datasets/1/questions \
+  http://localhost:9080/api/datasets/1/questions \
   -H 'Content-Type: application/json' \
   -d '{
     "question":"What barriers do international graduates report when looking for work?",
@@ -291,8 +291,8 @@ curl --fail-with-body -X POST \
     "model":"gpt-oss:20b"
   }'
 
-curl http://localhost:8080/api/questions/1
-curl http://localhost:8080/api/datasets/1/questions
+curl http://localhost:9080/api/questions/1
+curl http://localhost:9080/api/datasets/1/questions
 ```
 
 Question answering is asynchronous and returns `202 Accepted`. The service embeds the question, retrieves dataset-scoped sources, expands any retrieved analysis claim back to its retained Reddit evidence, and sends only the bounded context to the answer model. The model must return structured citations. Unknown source IDs and excerpts that do not occur verbatim in the supplied stored text are rejected. If no valid citation remains, the persisted result is marked `answerable=false` and returns an insufficient-evidence answer instead of unsupported model prose.

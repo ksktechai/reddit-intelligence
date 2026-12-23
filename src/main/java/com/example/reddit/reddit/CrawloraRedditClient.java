@@ -120,6 +120,19 @@ public class CrawloraRedditClient implements RedditClient {
         return parser.parseComments(json, limit);
     }
 
+    @Override
+    public RedditThreadPage fetchThreadPage(String postRedditId, String sort) {
+        String apiKey = requiredApiKey();
+        int limit = config.commentsLimit();
+        if (limit < 1 || limit > 100) {
+            throw new RedditClientException("crawlora.comments-limit must be between 1 and 100");
+        }
+        JsonNode json = execute(
+                () -> api.comments(postRedditId, sort, limit, apiKey),
+                "comments postId=" + postRedditId + " sort=" + sort);
+        return parser.parseThread(json);
+    }
+
     private String requiredApiKey() {
         return config.apiKey()
                 .map(String::trim)
@@ -145,7 +158,7 @@ public class CrawloraRedditClient implements RedditClient {
                 }
                 if (!retryable || attempt == maxRetries) {
                     throw new RedditClientException(
-                            "Crawlora request failed for " + operation + " with HTTP " + status);
+                            "Crawlora request failed for " + operation + " with HTTP " + status, status);
                 }
                 long delay = retryDelay(response, status, attempt);
                 LOG.warnf("Crawlora retry scheduled operation=\"%s\" status=%d retryDelayMs=%d",

@@ -88,6 +88,39 @@ class CrawloraResponseParserTest {
         assertTrue(exception.getMessage().contains("code 429"));
     }
 
+    @Test
+    void parsesThreadPostAndFlatCommentsFromCommentsResponse() throws IOException {
+        RedditThreadPage page = parser.parseThread(fixture("crawlora-thread.json"));
+
+        RedditThreadPost post = page.post();
+        assertEquals("post1", post.redditId());
+        assertEquals("100 days of ORB", post.title());
+        assertEquals("Here are the numbers", post.body());
+        assertEquals("op_trader", post.author());
+        assertEquals(212, post.score());
+        assertEquals(0.99, post.upvoteRatio());
+        assertEquals("Strategy", post.flair());
+        assertEquals(5, post.commentCountReported());
+        assertEquals(Instant.parse("2026-12-17T15:48:54Z"), post.createdAt());
+
+        assertEquals(3, page.comments().size());
+        RedditThreadComment root = page.comments().get(0);
+        assertNull(root.parentRedditId());
+        assertEquals(15, root.score());
+        RedditThreadComment reply = page.comments().get(1);
+        assertEquals("c1", reply.parentRedditId());
+        assertEquals("op_trader", reply.author());
+        RedditThreadComment deleted = page.comments().get(2);
+        assertTrue(deleted.deleted());
+        assertNull(deleted.author());
+    }
+
+    @Test
+    void rejectsThreadResponseWithoutPost() throws IOException {
+        JsonNode envelope = objectMapper.readTree("{\"code\":200,\"data\":{\"comments\":[]}}");
+        assertThrows(RedditClientException.class, () -> parser.parseThread(envelope));
+    }
+
     private JsonNode fixture(String name) throws IOException {
         try (InputStream stream = getClass().getResourceAsStream("/reddit/" + name)) {
             if (stream == null) {

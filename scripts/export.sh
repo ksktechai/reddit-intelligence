@@ -15,7 +15,7 @@
 #
 set -euo pipefail
 
-API="${API:-http://localhost:8080}"
+API="${API:-http://localhost:9080}"
 OUT="${OUT:-datasets}"
 FORCE="${FORCE:-0}"
 

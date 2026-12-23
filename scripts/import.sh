@@ -10,7 +10,7 @@
 #
 set -euo pipefail
 
-API="${API:-http://localhost:8080}"
+API="${API:-http://localhost:9080}"
 SORT="${SORT:-relevance}"
 TIME_RANGE="${TIME_RANGE:-year}"
 MAX_POSTS="${MAX_POSTS:-50}"

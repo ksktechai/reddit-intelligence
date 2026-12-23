@@ -84,6 +84,61 @@ public class CrawloraResponseParser {
         return new RedditCommentThread(roots, complete, 0);
     }
 
+    /**
+     * Parses a comments response into its post and its flat comment list. Crawlora returns the
+     * post under {@code data.post}; the comments under {@code data.comments}, with parent ids.
+     */
+    public RedditThreadPage parseThread(JsonNode envelope) {
+        JsonNode data = data(envelope, "comments");
+        JsonNode postNode = data.path("post");
+        if (!postNode.isObject() || text(postNode, "id") == null) {
+            throw new RedditClientException("Crawlora comments response did not include the post");
+        }
+        String url = text(postNode, "url");
+        String permalink = text(postNode, "permalink");
+        JsonNode ratio = postNode.get("upvote_ratio");
+        RedditThreadPost post = new RedditThreadPost(
+                text(postNode, "id"),
+                textOrEmpty(postNode, "subreddit"),
+                textOrEmpty(postNode, "title"),
+                textOrEmpty(postNode, "selftext"),
+                author(postNode),
+                postNode.path("score").asInt(0),
+                ratio == null || ratio.isNull() || text(postNode, "upvote_ratio") == null
+                        ? null : ratio.asDouble(),
+                text(postNode, "flair"),
+                nonNegativeInt(postNode, "comment_count"),
+                instant(postNode),
+                permalink == null ? url : permalink);
+
+        List<RedditThreadComment> comments = new ArrayList<>();
+        JsonNode items = data.path("comments");
+        if (items.isArray()) {
+            for (JsonNode item : items) {
+                String id = text(item, "id");
+                if (id == null) {
+                    LOG.warn("Ignoring Crawlora Reddit comment without an id");
+                    continue;
+                }
+                String author = author(item);
+                String body = text(item, "body");
+                boolean deleted = author == null
+                        || "[deleted]".equals(author)
+                        || "[deleted]".equals(body)
+                        || "[removed]".equals(body);
+                comments.add(new RedditThreadComment(
+                        id,
+                        normalizeParent(text(item, "parent_id")),
+                        deleted && "[deleted]".equals(author) ? null : author,
+                        body == null ? "" : body,
+                        item.path("score").asInt(0),
+                        instant(item),
+                        deleted));
+            }
+        }
+        return new RedditThreadPage(post, comments);
+    }
+
     private static RedditCommentData toComment(
             String id,
             int depth,
