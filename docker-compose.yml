@@ -2,6 +2,7 @@ services:
   postgres:
     image: pgvector/pgvector:0.8.2-pg16-bookworm
     container_name: reddit-intelligence-postgres
+    restart: unless-stopped
     environment:
       POSTGRES_DB: reddit_intelligence
       POSTGRES_USER: reddit
