@@ -119,6 +119,33 @@ class RedditThreadServiceTest {
     }
 
     @Test
+    void usedUpCreditsStopFurtherCallsAndExplainWhy() {
+        when(client.fetchThreadPage("post1", "confidence"))
+                .thenThrow(new RedditClientException("credits are used up, resets tomorrow", 402));
+
+        ThreadRequestException error = assertThrows(ThreadRequestException.class,
+                () -> service.fetch(new RedditThreadRequest("post1", null, "full")));
+
+        assertEquals(502, error.getResponse().getStatus());
+        assertTrue(error.getMessage().contains("resets tomorrow"));
+        verify(client, times(1)).fetchThreadPage(eq("post1"), anyString());
+    }
+
+    @Test
+    void rejectedKeyPartWayKeepsCommentsAndReportsRemainingSortsAsFailed() {
+        when(client.fetchThreadPage("post1", "confidence"))
+                .thenReturn(new RedditThreadPage(POST, List.of(comment("a", null, "x", 0))));
+        when(client.fetchThreadPage("post1", "top")).thenThrow(new RedditClientException("rejected", 401));
+
+        RedditThreadResponse response = service.fetch(new RedditThreadRequest("post1", null, "full"));
+
+        assertEquals(List.of("confidence"), response.coverage().sortsFetched());
+        assertEquals(List.of("top", "new", "old", "qa", "controversial"), response.coverage().sortsFailed());
+        assertEquals(1, response.coverage().commentsReturned());
+        verify(client, times(2)).fetchThreadPage(eq("post1"), anyString());
+    }
+
+    @Test
     void mutualParentsDoNotDropComments() {
         RedditThreadResponse response = RedditThreadService.toResponse(POST, new java.util.LinkedHashMap<>(java.util.Map.of(
                 "x", comment("x", "y", "u", 0),

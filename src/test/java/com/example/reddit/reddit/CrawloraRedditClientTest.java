@@ -230,6 +230,37 @@ class CrawloraRedditClientTest {
     }
 
     @Test
+    void explainsUsedUpCreditsWithoutRetrying() throws Exception {
+        Response refused = response(402, objectMapper.readTree("""
+                {"code":402,"msg":"Payment Required","data":{"reason":"daily_credit_limit",
+                 "message":"Daily limit used up. It resets at 2026-12-26T00:00:00Z."}}
+                """));
+        when(api.comments("post1", "top", 100, "test-key")).thenReturn(refused);
+
+        RedditClientException exception = assertThrows(
+                RedditClientException.class, () -> client.fetchThreadPage("post1", "top"));
+
+        assertEquals(402, exception.httpStatus());
+        assertTrue(exception.blocksFurtherCalls());
+        assertTrue(exception.getMessage().contains("resets at 2026-12-26T00:00:00Z"));
+        verify(api).comments("post1", "top", 100, "test-key");
+    }
+
+    @Test
+    void explainsARejectedKey() throws Exception {
+        Response refused = response(401, objectMapper.readTree("""
+                {"code":401,"msg":"Authentication Failed","data":"api key is not found"}
+                """));
+        when(api.comments("post1", "top", 100, "test-key")).thenReturn(refused);
+
+        RedditClientException exception = assertThrows(
+                RedditClientException.class, () -> client.fetchThreadPage("post1", "top"));
+
+        assertTrue(exception.blocksFurtherCalls());
+        assertTrue(exception.getMessage().contains("api key is not found"));
+    }
+
+    @Test
     void retriesRateLimitResponses() throws Exception {
         JsonNode success = objectMapper.readTree("""
                 {"code":200,"data":{"posts":[{"id":"post1","subreddit":"java","title":"Post"}]}}

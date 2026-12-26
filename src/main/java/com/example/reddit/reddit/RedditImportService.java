@@ -42,10 +42,11 @@ public class RedditImportService {
                 datasetId, request.subreddit(), posts.size());
 
         int commentsImported = 0;
+        boolean fetchComments = request.includeComments();
         for (RedditPostData post : posts) {
             Instant collectedAt = Instant.now();
             long postId = persistence.upsertPost(datasetId, post, collectedAt);
-            if (request.includeComments()) {
+            if (fetchComments) {
                 try {
                     RedditCommentThread thread = redditClient.fetchComments(post.redditId());
                     commentsImported += persistence.upsertComments(datasetId, postId, thread, collectedAt);
@@ -57,6 +58,11 @@ public class RedditImportService {
                     // thread should not discard other successfully collected research data.
                     LOG.errorf(exception,
                             "Reddit comments fetch failed datasetId=%d postId=%s", datasetId, post.redditId());
+                    if (exception.blocksFurtherCalls()) {
+                        LOG.warnf("Skipping comments for the remaining posts datasetId=%d: %s",
+                                datasetId, exception.getMessage());
+                        fetchComments = false;
+                    }
                 }
             }
         }

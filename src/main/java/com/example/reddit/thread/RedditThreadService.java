@@ -77,8 +77,13 @@ public class RedditThreadService {
                 }
                 LOG.warnf("Reddit thread page failed postId=%s sort=%s: %s",
                         postId, sort, exception.getMessage());
-                failed.add(sort);
                 lastFailure = exception;
+                if (exception.blocksFurtherCalls()) {
+                    // The remaining sort orders would be refused too, so report them without calling.
+                    failed.addAll(sorts.subList(sorts.indexOf(sort), sorts.size()));
+                    break;
+                }
+                failed.add(sort);
             }
         }
         if (post == null) {

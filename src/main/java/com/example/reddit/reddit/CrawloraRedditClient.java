@@ -156,6 +156,9 @@ public class CrawloraRedditClient implements RedditClient {
                 if ((status == 503 || status == 404) && isExhaustedSearchResponse(response)) {
                     throw new CrawloraSearchExhaustedException();
                 }
+                if (status == 401 || status == 402) {
+                    throw new RedditClientException(accountFailureMessage(response, status), status);
+                }
                 if (!retryable || attempt == maxRetries) {
                     throw new RedditClientException(
                             "Crawlora request failed for " + operation + " with HTTP " + status, status);
@@ -174,6 +177,25 @@ public class CrawloraRedditClient implements RedditClient {
             }
         }
         throw new RedditClientException("Crawlora request failed for " + operation);
+    }
+
+    /** Explains a rejected key (401) or used-up credits (402) using the provider's own message. */
+    private static String accountFailureMessage(Response response, int status) {
+        String summary = status == 401
+                ? "Crawlora rejected the API key (HTTP 401); check CRAWLORA_API_KEY"
+                : "Crawlora credits are used up (HTTP 402)";
+        JsonNode body = null;
+        try {
+            body = response.readEntity(JsonNode.class);
+        } catch (ProcessingException | IllegalStateException exception) {
+            LOG.debugf(exception, "Could not read the Crawlora error body status=%d", status);
+        }
+        if (body == null) {
+            return summary;
+        }
+        JsonNode data = body.path("data");
+        String detail = data.isTextual() ? data.asText() : data.path("message").asText("");
+        return detail.isBlank() ? summary : summary + ": " + detail;
     }
 
     private static boolean isExhaustedSearchResponse(Response response) {

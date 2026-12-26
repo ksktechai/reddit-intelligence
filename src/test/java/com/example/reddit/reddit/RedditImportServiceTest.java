@@ -62,6 +62,22 @@ class RedditImportServiceTest {
         verify(persistence).upsertPost(eq(7L), eq(recentPost), any());
     }
 
+    @Test
+    void usedUpCreditsStopCommentFetchesButKeepEveryPost() {
+        RedditClient client = mock(RedditClient.class);
+        ImportPersistenceService persistence = mock(ImportPersistenceService.class);
+        when(client.searchPosts(any(), any(), any(), any(), nullable(Instant.class), anyInt()))
+                .thenReturn(List.of(post("p1", "One"), post("p2", "Two"), post("p3", "Three")));
+        when(client.fetchComments(any())).thenThrow(new RedditClientException("credits used up", 402));
+
+        ImportStatistics statistics = new RedditImportService(client, persistence).importDataset(
+                7L, new CreateDatasetRequest("java", "quarkus", "relevance", "all", null, 10, true));
+
+        assertEquals(3, statistics.postsImported());
+        verify(persistence, times(3)).upsertPost(anyLong(), any(), any());
+        verify(client, times(1)).fetchComments(any());
+    }
+
     private static RedditPostData post(String id, String title) {
         return post(id, title, "2026-01-01T00:00:00Z");
     }

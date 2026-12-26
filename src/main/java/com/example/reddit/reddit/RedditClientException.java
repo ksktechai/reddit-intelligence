@@ -21,4 +21,9 @@ public class RedditClientException extends RuntimeException {
     public int httpStatus() {
         return httpStatus;
     }
+
+    /** True when the key was rejected or is out of credits, so further calls would fail as well. */
+    public boolean blocksFurtherCalls() {
+        return httpStatus == 401 || httpStatus == 402;
+    }
 }
